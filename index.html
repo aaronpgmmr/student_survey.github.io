@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client Satisfaction Measurement Form</title>
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border: 1px solid #000;
+}
+
+.doc-header {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    border: 1px solid #000;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.header-left img {
+    width: 90px;
+    display: block;
+    margin: auto;
+    border-right: 1px solid #000;
+}
+
+.header-center {
+    text-align: center;
+    line-height: 1.3;
+}
+
+.form-title {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.header-right {
+    text-align: center;
+    border-left: 1px solid #000;
+}
+
+h2, h3 {
+    text-align: center;
+    margin: 5px 0;
+}
+
+.small {
+    font-size: 12px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+td, th {
+    border: 1px solid #000;
+    padding: 6px;
+    font-size: 13px;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.checkbox-group label {
+    margin-right: 15px;
+    font-size: 13px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+textarea {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.scale th {
+    text-align: center;
+}
+
+.center {
+    text-align: center;
+}
+
+.submit-btn {
+    margin-top: 20px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 40px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <form id="surveyForm" method="POST" action="submit_form.php">
+
+    <div class="doc-header">
+        <!-- LEFT -->
+        <div class="header-left">
+            <img src="img/logo.png" alt="BASC Logo">
+        </div>
+        <!-- CENTER -->
+        <div class="header-center">
+            <p class="small-text">Document No: QRDI-MP-CSAT01-001</p>
+            <p class="small-text">Effectivity Date: January 02, 2025</p>
+        </div>
+        <!-- RIGHT -->
+        <div class="header-right">
+            <p><strong>Rev No</strong></p>
+            <p class="rev">03</p>
+        </div>
+    </div>
+
+    <h3>CLIENT SATISFACTION MEASUREMENT FORM</h3>
+
+    <p class="small">
+        Minamahal na Kliyente,<br>
+        Salamat sa pagtangkilik sa Bulacan Agricultural State College. Nais naming malaman ang iyong karanasan sa serbisyong aming ibinibigay sa pamamagitan ng pagsagot sa form na ito.
+        Makakatulong ito upang mas mapabuti namin ang aming mga proseso at serbisyo.
+        <br><strong>MARAMING SALAMAT PO!</strong>
+    </p>
+
+    <!-- Date & Time -->
+    <table>
+        <tr>
+            <td>Petsa: <input type="date" name="date" required></td>
+            <td>Oras: <input type="time" name="time" required></td>
+        </tr>
+    </table>
+
+    <!-- Client Type -->
+    <div class="section-title">Uri ng Kliyente:</div>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="clientType[]" value="Estudyante"> Estudyante</label>
+        <label><input type="checkbox" name="clientType[]" value="Empleyado (Faculty)"> Empleyado (Faculty)</label>
+        <label><input type="checkbox" name="clientType[]" value="Empleyado (Non-teaching)"> Empleyado (Non-teaching)</label>
+        <label><input type="checkbox" name="clientType[]" value="Pribado / Non-Govt."> Pribado / Non-Govt.</label>
+        <label><input type="checkbox" name="clientType[]" value="Magulang"> Magulang</label>
+        <label><input type="checkbox" name="clientType[]" value="Alumni"> Alumni</label>
+        <label><input type="checkbox" name="clientType[]" value="Vendor"> Vendor</label>
+        <label><input type="checkbox" name="clientType[]" value="Umuupa (Rumerenta)"> Umuupa (Rumerenta)</label>
+        <label><input type="checkbox" name="clientType[]" value="Government"> Government</label>
+        <label><input type="checkbox" name="clientType[]" value="Iba pa"> Iba pa</label>
+    </div>
+
+    <!-- Gender & Age -->
+    <table>
+        <tr>
+            <td>Kasarian:
+                <label><input type="radio" name="gender" value="Babae"> Babae</label>
+                <label><input type="radio" name="gender" value="Lalaki"> Lalaki</label>
+            </td>
+            <td>Edad: <input type="text" name="age"></td>
+        </tr>
+        <tr>
+            <td colspan="2">Tirahan (Bayan, Probinsya): <input type="text" name="address"></td>
+        </tr>
+        <tr>
+            <td colspan="2">Opisina na binisita: <input type="text" name="office"></td>
+        </tr>
+        <tr>
+            <td colspan="2">Uri ng serbisyo o transaksyon: <input type="text" name="transaction"></td>
+        </tr>
+    </table>
+
+    <!-- CC Questions -->
+    <p><strong>PANUTO:</strong> Lagyan ng tsek (✓) ang iyong sagot.</p>
+
+    <p><strong>CC1.</strong> Alin sa mga sumusunod ang naglalarawan sa iyong kaalaman sa CC?</p>
+    <label><input type="checkbox" name="cc1[]" value="Alam ko ang CC at nakita ko ito sa napuntahang opisina"> Alam ko ang CC at nakita ko ito sa napuntahang opisina</label><br>
+    <label><input type="checkbox" name="cc1[]" value="Alam ko ang CC pero hindi ko ito nakita"> Alam ko ang CC pero hindi ko ito nakita</label><br>
+    <label><input type="checkbox" name="cc1[]" value="Nalaman ko ang CC nang makita ko ito"> Nalaman ko ang CC nang makita ko ito</label><br>
+    <label><input type="checkbox" name="cc1[]" value="Hindi ko alam ang CC"> Hindi ko alam ang CC</label>
+
+    <p><strong>CC2.</strong> Kung alam ang CC, masasabi mo ba na ang CC ng napuntahang opisina ay:</p>
+    <label><input type="checkbox" name="cc2[]" value="Madaling makita"> Madaling makita</label>
+    <label><input type="checkbox" name="cc2[]" value="Medyo madaling makita"> Medyo madaling makita</label>
+    <label><input type="checkbox" name="cc2[]" value="Mahirap makita"> Mahirap makita</label>
+    <label><input type="checkbox" name="cc2[]" value="Hindi makita"> Hindi makita</label>
+    <label><input type="checkbox" name="cc2[]" value="N/A"> N/A</label>
+
+    <p><strong>CC3.</strong> Kung alam ang CC, gaano nakatulong ang CC sa transaksyon mo?</p>
+    <label><input type="checkbox" name="cc3[]" value="Sobrang nakatulong"> Sobrang nakatulong</label>
+    <label><input type="checkbox" name="cc3[]" value="Nakatulong naman"> Nakatulong naman</label>
+    <label><input type="checkbox" name="cc3[]" value="Hindi nakatulong"> Hindi nakatulong</label>
+    <label><input type="checkbox" name="cc3[]" value="N/A"> N/A</label>
+
+    <!-- Scale Questions -->
+    <p><strong>SCALE:</strong><br>
+    5 – Lubos na sumasang-ayon<br>
+    4 – Sumasang-ayon<br>
+    3 – Hindi sumasang-ayon at hindi tumatanggi<br>
+    2 – Tumatanggi / Hindi sumasang-ayon<br>
+    1 – Lubos na tumatanggi<br>
+    N/A – Hindi naaangkop
+    </p>
+
+    <table class="scale">
+        <tr>
+            <th>Indicator</th>
+            <th>1</th>
+            <th>2</th>
+            <th>3</th>
+            <th>4</th>
+            <th>5</th>
+            <th>N/A</th>
+        </tr>
+
+        <!-- Example row for "a" -->
+        <tr>
+            <td><strong>a. Responsiveness</strong><br>
+                Ako ay maayos, mabilis at may kagalakang natulungan ng frontliner/personel sa aking kahilingan.</td>
+            <td class="center"><input type="radio" name="a" value="1"></td>
+            <td class="center"><input type="radio" name="a" value="2"></td>
+            <td class="center"><input type="radio" name="a" value="3"></td>
+            <td class="center"><input type="radio" name="a" value="4"></td>
+            <td class="center"><input type="radio" name="a" value="5"></td>
+            <td class="center"><input type="radio" name="a" value="N/A"></td>
+        </tr>
+
+        <!-- Repeat rows for b-i -->
+        <tr>
+            <td><strong>b. Reliability (Quality)</strong><br>
+                Ako ay nabigyan nang tamang dokumento/serbisyong aking hiniling 
+                nang walang delay at hindi ko kinailangang bumalik sa ahensiya/tanggapan.</td>
+            <td class="center"><input type="radio" name="b" value="1"></td>
+            <td class="center"><input type="radio" name="b" value="2"></td>
+            <td class="center"><input type="radio" name="b" value="3"></td>
+            <td class="center"><input type="radio" name="b" value="4"></td>
+            <td class="center"><input type="radio" name="b" value="5"></td>
+            <td class="center"><input type="radio" name="b" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>c. Access & Facilities</strong><br>
+                Ang sadya o pakay kong opisina ay madali kong nahanap. Higit pa rito, 
+                nagging komportable at ligtas ako habang nasa opisina.</td>
+            <td class="center"><input type="radio" name="c" value="1"></td>
+            <td class="center"><input type="radio" name="c" value="2"></td>
+            <td class="center"><input type="radio" name="c" value="3"></td>
+            <td class="center"><input type="radio" name="c" value="4"></td>
+            <td class="center"><input type="radio" name="c" value="5"></td>
+            <td class="center"><input type="radio" name="c" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>d. Communication</strong><br>
+                Ang paliwanag ng frontliner/persone ay madali kong naiintindihan. 
+                Higit pa rito, ang aking mga puna at mungkahi ay isinaalang-alang.</td>
+            <td class="center"><input type="radio" name="d" value="1"></td>
+            <td class="center"><input type="radio" name="d" value="2"></td>
+            <td class="center"><input type="radio" name="d" value="3"></td>
+            <td class="center"><input type="radio" name="d" value="4"></td>
+            <td class="center"><input type="radio" name="d" value="5"></td>
+            <td class="center"><input type="radio" name="d" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>e. Cost</strong><br>
+                Ako ay nasiyahan sa pagiging maagap ng pagsingil, proseso ng pagsingil, 
+                paraan ng pagbayad, makatwirang bilis ng pagbabayad, katanggap-tanggap na presyo/halaga, 
+                at impormasyon sa halaga ng bawat serbisyo. (Kung ang serbisyo ay ibinigay ng libre, maglagay ng tsek sa hanay N/A).</td>
+            <td class="center"><input type="radio" name="e" value="1"></td>
+            <td class="center"><input type="radio" name="e" value="2"></td>
+            <td class="center"><input type="radio" name="e" value="3"></td>
+            <td class="center"><input type="radio" name="e" value="4"></td>
+            <td class="center"><input type="radio" name="e" value="5"></td>
+            <td class="center"><input type="radio" name="e" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>f. Integrity</strong><br>
+                Ako ay nasiyahan sa katiyakan na mayroong katapatan, katarungan, 
+                tiwala, at patas na pakikitungo sa bawat serbisyo sa mga mamamayan/kliyente.</td>
+            <td class="center"><input type="radio" name="f" value="1"></td>
+            <td class="center"><input type="radio" name="f" value="2"></td>
+            <td class="center"><input type="radio" name="f" value="3"></td>
+            <td class="center"><input type="radio" name="f" value="4"></td>
+            <td class="center"><input type="radio" name="f" value="5"></td>
+            <td class="center"><input type="radio" name="f" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>g. Assurance</strong><br>
+                Ako ay nabigyang kasiguraduhan na ang mga kawani ng BASC ay may kakayahan na gawin ang mga tungkulin, 
+                pag unawa sa pangangailangan ng kanilang kliyente, matulungin at may magandang ugnayan sa kanilang trabaho.</td>
+            <td class="center"><input type="radio" name="g" value="1"></td>
+            <td class="center"><input type="radio" name="g" value="2"></td>
+            <td class="center"><input type="radio" name="g" value="3"></td>
+            <td class="center"><input type="radio" name="g" value="4"></td>
+            <td class="center"><input type="radio" name="g" value="5"></td>
+            <td class="center"><input type="radio" name="g" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>h. Outcome</strong><br>
+                Ang resulta/serbisyo/benipisyo a aking sinadya sa BASC ay aking nakamit.</td>
+            <td class="center"><input type="radio" name="h" value="1"></td>
+            <td class="center"><input type="radio" name="h" value="2"></td>
+            <td class="center"><input type="radio" name="h" value="3"></td>
+            <td class="center"><input type="radio" name="h" value="4"></td>
+            <td class="center"><input type="radio" name="h" value="5"></td>
+            <td class="center"><input type="radio" name="h" value="N/A"></td>
+        </tr>
+
+        <tr>
+            <td><strong>i. Overall Satisfaction</strong><br>
+                Nasiyahan ako sa serbisyo na aking natanggap sa napuntahan na tanggapan.</td>
+            <td class="center"><input type="radio" name="i" value="1"></td>
+            <td class="center"><input type="radio" name="i" value="2"></td>
+            <td class="center"><input type="radio" name="i" value="3"></td>
+            <td class="center"><input type="radio" name="i" value="4"></td>
+            <td class="center"><input type="radio" name="i" value="5"></td>
+            <td class="center"><input type="radio" name="i" value="N/A"></td>
+        </tr>
+    </table>
+
+    <!-- Comments -->
+    <p><strong>Mga Komento at Mungkahi:</strong></p>
+    <textarea name="comments" rows="4"></textarea>
+
+    <!-- Name & Contact -->
+    <table>
+        <tr>
+            <td>Pangalan (optional): <input type="text" name="name"></td>
+            <td>Contact No. (optional): <input type="text" name="contact"></td>
+        </tr>
+    </table>
+
+    <!-- Submit button -->
+    <div class="submit-btn">
+        <button type="submit">Submit</button>
+    </div>
+
+    </form>
+</div>
+
+</body>
+</html>
